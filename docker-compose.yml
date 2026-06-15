@@ -1,0 +1,155 @@
+# ============================================================
+#  Healthcare AI Platform — Docker Compose
+#  Brings up: postgres, keycloak, mcp-server, backend, frontend
+#  Run:  docker compose up --build
+# ============================================================
+
+services:
+
+  # ---------- PostgreSQL ----------
+  postgres:
+    image: postgres:16-alpine
+    container_name: healthcare-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # schema.sql + seed.sql run automatically on FIRST start (empty volume)
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - healthcare-net
+
+  # ---------- Keycloak (auth) ----------
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    container_name: healthcare-keycloak
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      # realm-export.json auto-imports roles: patient, agent, admin
+      - ./keycloak:/opt/keycloak/data/import:ro
+    networks:
+      - healthcare-net
+
+  # ---------- MCP Server (tools layer) ----------
+  mcp-server:
+    build: ./mcp-server
+    container_name: healthcare-mcp
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "9000:9000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - healthcare-net
+
+  # ---------- Backend (FastAPI + LangGraph agent) ----------
+  backend:
+    build: ./backend
+    container_name: healthcare-backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Where to send OpenTelemetry traces (Tempo). Tracing is skipped if unset.
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://tempo:4318
+    volumes:
+      # eval scripts (read-only) — run with: docker compose exec backend python evals/run_eval.py
+      - ./evals:/app/evals:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+      mcp-server:
+        condition: service_started
+    networks:
+      - healthcare-net
+
+  # ---------- Frontend (React / Next.js) ----------
+  frontend:
+    build: ./frontend
+    container_name: healthcare-frontend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_started
+    networks:
+      - healthcare-net
+
+  # ---------- Observability ----------
+
+  # Prometheus — scrapes backend /metrics
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: healthcare-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks:
+      - healthcare-net
+
+  # Tempo — stores OpenTelemetry traces (OTLP)
+  tempo:
+    image: grafana/tempo:latest
+    container_name: healthcare-tempo
+    restart: unless-stopped
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./observability/tempo.yaml:/etc/tempo.yaml:ro
+      - tempo_data:/var/tempo
+    ports:
+      - "3200:3200"
+    networks:
+      - healthcare-net
+
+  # Grafana — dashboards (Prometheus + Tempo)
+  grafana:
+    image: grafana/grafana:latest
+    container_name: healthcare-grafana
+    restart: unless-stopped
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
+      GF_SECURITY_ADMIN_PASSWORD: "admin"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+      - tempo
+    networks:
+      - healthcare-net
+
+volumes:
+  postgres_data:
+  tempo_data:
+
+networks:
+  healthcare-net:
+    driver: bridge

@@ -1,0 +1,876 @@
+/* ============================================================
+   Healthcare AI — design system
+   Palette: healing teal + cool slate. Type: Plus Jakarta Sans
+   (body) with Fraunces (warm serif) for headings/brand.
+   ============================================================ */
+
+:root {
+    /* palette */
+    --bg: #eef3f4;
+    --surface: #ffffff;
+    --surface-2: #f6fafa;
+    --ink: #0f2a30;
+    --muted: #5d7681;
+    --faint: #8aa0a8;
+    --line: #e0e9ea;
+
+    --primary: #0e7d75;
+    --primary-d: #0a625c;
+    --primary-soft: #dcefed;
+
+    --success: #1f8f63;
+    --success-soft: #e2f3ea;
+    --warning: #b07d22;
+    --warning-soft: #f6edd8;
+    --danger: #bd4640;
+    --danger-soft: #f6e3e1;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 42, 48, .05);
+    --shadow: 0 2px 6px rgba(15, 42, 48, .05), 0 14px 40px rgba(15, 42, 48, .06);
+
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+    --maxw: 1060px;
+    --chatw: 760px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background:
+        radial-gradient(1200px 600px at 70% -10%, #e3efee 0%, rgba(227, 239, 238, 0) 60%),
+        var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* ---------- loading / auth screen ---------- */
+.center-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* ---------- app shell ---------- */
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 26px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(150deg, var(--primary), #14a08f);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.role-pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-d);
+}
+
+.app-main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 30px 24px 40px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    padding: 9px 15px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .05s, box-shadow .15s;
+}
+
+.btn:hover {
+    background: var(--surface-2);
+    border-color: #cfdcde;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: var(--primary-d);
+    border-color: var(--primary-d);
+}
+
+.btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted);
+}
+
+.btn-ghost:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+}
+
+.btn-danger {
+    border-color: transparent;
+    background: transparent;
+    color: var(--danger);
+}
+
+.btn-danger:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---------- badges ---------- */
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: capitalize;
+    letter-spacing: .01em;
+}
+
+.badge-success {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.badge-warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.badge-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.badge-muted {
+    background: #eef2f3;
+    color: var(--muted);
+}
+
+/* ============================================================
+   CHAT
+   ============================================================ */
+.chat {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--chatw);
+    margin: 0 auto;
+    height: calc(100vh - 78px - 70px - 60px);
+    min-height: 420px;
+}
+
+.chat-log {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 8px 4px 18px;
+}
+
+/* empty state — the signature moment */
+.chat-empty {
+    margin: auto;
+    text-align: center;
+    max-width: 460px;
+    padding: 20px;
+}
+
+.chat-empty .hi {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.chat-empty p {
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-size: 15.5px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.chip {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    transition: border-color .15s, background .15s, transform .05s;
+}
+
+.chip:hover {
+    border-color: var(--primary);
+    color: var(--primary-d);
+    background: var(--primary-soft);
+}
+
+.chip:active {
+    transform: translateY(1px);
+}
+
+/* bubbles */
+.row {
+    display: flex;
+}
+
+.row.user {
+    justify-content: flex-end;
+}
+
+.row.assistant {
+    justify-content: flex-start;
+}
+
+.bubble {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    animation: rise .22s ease both;
+}
+
+.bubble-user {
+    background: var(--primary);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+    box-shadow: var(--shadow-sm);
+}
+
+.bubble-assistant {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 6px;
+}
+
+.typing span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 2px;
+    background: var(--faint);
+    border-radius: 50%;
+    animation: blink 1.2s infinite both;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+/* composer */
+.composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 8px 8px 8px 16px;
+    box-shadow: var(--shadow);
+}
+
+.composer:focus-within {
+    border-color: var(--primary);
+}
+
+.composer textarea {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    font: inherit;
+    font-size: 15.5px;
+    line-height: 1.5;
+    background: transparent;
+    color: var(--ink);
+    padding: 8px 0;
+    max-height: 140px;
+}
+
+.composer textarea::placeholder {
+    color: var(--faint);
+}
+
+.send-btn {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: #fff;
+    transition: background .15s, transform .05s;
+}
+
+.send-btn:hover {
+    background: var(--primary-d);
+}
+
+.send-btn:active {
+    transform: translateY(1px);
+}
+
+.send-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+.dash {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.dash-head {
+    margin-bottom: 2px;
+}
+
+.dash-head h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: -0.02em;
+}
+
+.dash-head p {
+    color: var(--muted);
+    margin: 6px 0 0;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.section-count {
+    color: var(--faint);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--faint);
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.table td {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+}
+
+.table tbody tr {
+    transition: background .12s;
+}
+
+.table tbody tr:hover {
+    background: var(--surface-2);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.cell-strong {
+    font-weight: 600;
+}
+
+.cell-sub {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.empty-row {
+    text-align: center;
+    color: var(--muted);
+    padding: 34px 22px;
+}
+
+.notice {
+    padding: 13px 17px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.notice-error {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.notice-ok {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.dash-note {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin: 0;
+}
+
+/* patient cell with contact details */
+.who {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.who-name {
+    font-weight: 600;
+}
+
+.who-meta {
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+.who-email {
+    color: var(--primary-d);
+    font-size: 12.5px;
+}
+
+/* tabs (patient view) */
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.tab {
+    font: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    transition: all .15s;
+}
+
+.tab:hover {
+    color: var(--ink);
+    border-color: #cfdcde;
+}
+
+.tab-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.tab-active:hover {
+    color: #fff;
+}
+
+/* profile form */
+.profile-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px;
+}
+
+.profile-card h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+}
+
+.profile-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.field span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.field input {
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    outline: none;
+    transition: border-color .15s;
+}
+
+.field input:focus {
+    border-color: var(--primary);
+}
+
+.field input:disabled {
+    background: var(--surface-2);
+    color: var(--muted);
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* register-patient form (staff) */
+.addp {
+    padding: 20px 22px;
+}
+
+.addp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+    .addp-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* stat cards (doctor dashboard) */
+.stat-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    flex: 1;
+    min-width: 140px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    text-align: center;
+}
+
+.stat-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--primary-d);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* select fields (forms + reschedule) */
+.field select {
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    outline: none;
+    transition: border-color .15s;
+}
+
+.field select:focus {
+    border-color: var(--primary);
+}
+
+.resched {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.resched select {
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    outline: none;
+}
+
+.resched select:focus {
+    border-color: var(--primary);
+}
+
+/* availability slot chips (patient view) */
+.slot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 18px 22px;
+}
+
+.slot-chip {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--primary-d);
+    background: var(--primary-soft);
+    border-radius: 999px;
+    padding: 7px 13px;
+}
+
+/* ---------- motion ---------- */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    80%,
+    100% {
+        opacity: .25;
+    }
+
+    40% {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .app-header {
+        padding: 12px 16px;
+    }
+
+    .app-main {
+        padding: 20px 14px 30px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .user-name {
+        display: none;
+    }
+
+    .bubble {
+        max-width: 88%;
+    }
+
+    .table th:nth-child(2),
+    .table td:nth-child(2) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

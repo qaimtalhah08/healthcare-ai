@@ -1,0 +1,252 @@
+{
+    "realm": "healthcare",
+    "enabled": true,
+    "sslRequired": "none",
+    "registrationAllowed": true,
+    "registrationEmailAsUsername": false,
+    "resetPasswordAllowed": true,
+    "defaultRoles": [
+        "patient"
+    ],
+    "loginWithEmailAllowed": true,
+    "accessTokenLifespan": 1800,
+    "roles": {
+        "realm": [
+            {
+                "name": "admin",
+                "description": "Full unmasked access, auditing and oversight"
+            },
+            {
+                "name": "agent",
+                "description": "Support agent — masked patient data"
+            },
+            {
+                "name": "doctor",
+                "description": "Doctor — manages own availability and patients"
+            },
+            {
+                "name": "patient",
+                "description": "Patient — access to own data only"
+            }
+        ]
+    },
+    "clients": [
+        {
+            "clientId": "healthcare-frontend",
+            "name": "Healthcare Frontend (Next.js)",
+            "enabled": true,
+            "publicClient": true,
+            "standardFlowEnabled": true,
+            "directAccessGrantsEnabled": true,
+            "rootUrl": "http://localhost:3000",
+            "redirectUris": [
+                "http://localhost:3000/*"
+            ],
+            "webOrigins": [
+                "http://localhost:3000",
+                "+"
+            ],
+            "attributes": {
+                "pkce.code.challenge.method": "S256"
+            }
+        },
+        {
+            "clientId": "healthcare-backend",
+            "name": "Healthcare Backend (FastAPI)",
+            "enabled": true,
+            "bearerOnly": true
+        }
+    ],
+    "users": [
+        {
+            "id": "kc-emily",
+            "username": "emily",
+            "email": "emily.carter@example.com",
+            "firstName": "Emily",
+            "lastName": "Carter",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "patient"
+            ]
+        },
+        {
+            "id": "kc-james",
+            "username": "james",
+            "email": "james.whitfield@example.com",
+            "firstName": "James",
+            "lastName": "Whitfield",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "patient"
+            ]
+        },
+        {
+            "id": "kc-agent1",
+            "username": "agent1",
+            "email": "agent1@example.com",
+            "firstName": "Sarah",
+            "lastName": "Lewis",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "agent"
+            ]
+        },
+        {
+            "id": "kc-doctor",
+            "username": "doctor1",
+            "email": "richard.hale@example.com",
+            "firstName": "Richard",
+            "lastName": "Hale",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "doctor"
+            ]
+        },
+        {
+            "id": "kc-doctor2",
+            "username": "doctor2",
+            "email": "susan.patel@example.com",
+            "firstName": "Susan",
+            "lastName": "Patel",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "doctor"
+            ]
+        },
+        {
+            "id": "kc-doctor3",
+            "username": "doctor3",
+            "email": "andrew.coleman@example.com",
+            "firstName": "Andrew",
+            "lastName": "Coleman",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "doctor"
+            ]
+        },
+        {
+            "id": "kc-doctor4",
+            "username": "doctor4",
+            "email": "laura.bennett@example.com",
+            "firstName": "Laura",
+            "lastName": "Bennett",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "doctor"
+            ]
+        },
+        {
+            "id": "kc-doctor5",
+            "username": "doctor5",
+            "email": "michael.osei@example.com",
+            "firstName": "Michael",
+            "lastName": "Osei",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "doctor"
+            ]
+        },
+        {
+            "id": "kc-doctor6",
+            "username": "doctor6",
+            "email": "rachel.nguyen@example.com",
+            "firstName": "Rachel",
+            "lastName": "Nguyen",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "doctor"
+            ]
+        },
+        {
+            "id": "kc-admin",
+            "username": "admin1",
+            "email": "admin1@example.com",
+            "firstName": "David",
+            "lastName": "Cole",
+            "enabled": true,
+            "emailVerified": true,
+            "credentials": [
+                {
+                    "type": "password",
+                    "value": "Boss",
+                    "temporary": false
+                }
+            ],
+            "realmRoles": [
+                "admin"
+            ]
+        }
+    ]
+}
